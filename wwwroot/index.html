@@ -11,13 +11,13 @@
             color: #333; 
             text-align: center; 
             margin: 0; 
-            overflow: hidden; /* Förhindra scrollbars för Matrix-effekten */
+            overflow: hidden; 
             transition: background 0.5s ease;
         }
         
         .machine-container {
             position: relative;
-            z-index: 10; /* Måste ligga ovanför Matrix-regnet */
+            z-index: 10;
             background: #fff;
             width: 500px;
             margin: 50px auto;
@@ -29,125 +29,70 @@
         }
 
         #displayScreen { 
-            background: #eee; 
-            border: 2px solid #ccc; 
-            color: #333; 
-            padding: 20px; 
-            font-size: 1.5em; 
-            font-weight: bold; 
-            min-height: 1.5em; 
-            margin-bottom: 20px;
-            word-wrap: break-word;
-            border-radius: 5px;
+            background: #eee; border: 2px solid #ccc; color: #333; padding: 20px; font-size: 1.5em; font-weight: bold; min-height: 1.5em; margin-bottom: 20px; word-wrap: break-word; border-radius: 5px;
         }
 
-        button { padding: 10px 20px; font-size: 1.1em; cursor: pointer; margin: 5px; font-weight: bold; border-radius: 5px; border: none; }
+        button { padding: 10px 20px; font-size: 1.1em; cursor: pointer; margin: 5px; font-weight: bold; border-radius: 5px; border: none; transition: 0.3s; }
         .lock-btn { background-color: #ff4444; color: white; }
         .unlock-btn { background-color: #44ff44; color: black; }
         button:disabled { background-color: #ccc; color: #666; cursor: not-allowed; }
         input { padding: 10px; font-size: 1em; width: 70%; margin-bottom: 10px; border: 1px solid #ccc; border-radius: 4px; }
 
-        /* --- MODE SWITCH BUTTON --- */
-        .mode-switch {
-            position: fixed;
-            top: 20px;
-            right: 20px;
-            background: #333;
-            color: #fff;
-            font-size: 0.8em;
-            padding: 8px 15px;
-            border-radius: 20px;
-            z-index: 100;
+        .mode-switch { position: fixed; top: 20px; right: 20px; background: #333; color: #fff; font-size: 0.8em; padding: 8px 15px; border-radius: 20px; z-index: 100; }
+
+        /* --- SECRET CONSOLE (Dold i Clean Mode) --- */
+        .intercept-console {
+            display: none; /* OSYNLIG SOM STANDARD */
+            margin-top: 20px;
+            border-top: 2px dashed #444;
+            padding-top: 20px;
         }
 
-        /* --- MATRIX CANVAS (Ligger i bakgrunden) --- */
-        canvas {
-            display: block;
-            position: fixed;
-            top: 0;
-            left: 0;
-            z-index: 1; /* Ligger bakom boxen men framför body */
-            opacity: 0; /* Osynlig i clean mode */
-            transition: opacity 1s;
-        }
+        /* --- MATRIX CANVAS --- */
+        canvas { display: block; position: fixed; top: 0; left: 0; z-index: 1; opacity: 0; transition: opacity 1s; }
 
-        /* --- RETRO HACKER MODE (V2/V3) --- */
-        body.retro {
-            background-color: #000;
-        }
-
-        body.retro canvas {
-            opacity: 0.8; /* Visa Matrix-regnet! */
-        }
-
-        /* Scanlines overlay */
-        body.retro::after {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0; left: 0; bottom: 0; right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
-            z-index: 20; /* Ovanför allt */
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-        }
-
-        body.retro .machine-container {
-            background: rgba(0, 0, 0, 0.9); /* Lite genomskinlig så man anar koden bakom */
-            border: 4px solid #0f0;
-            box-shadow: 0 0 20px #0f0, inset 0 0 20px #0f0;
-            border-radius: 5px;
-        }
-
-        body.retro #displayScreen {
-            background: #000;
-            color: #0f0 !important; 
-            border: 2px dashed #0f0;
-            text-shadow: 0 0 5px #0f0;
-        }
-
-        body.retro input {
-            background: transparent;
-            border: 2px solid #0f0;
-            color: #0f0;
-            font-family: 'Courier New', monospace;
-        }
-
-        body.retro button {
-            border-radius: 0;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            box-shadow: 0 0 5px #0f0;
-        }
+        /* --- RETRO HACKER MODE --- */
+        body.retro { background-color: #000; }
+        body.retro canvas { opacity: 0.8; }
         
+        /* Scanlines */
+        body.retro::after {
+            content: " "; display: block; position: absolute; top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 20; background-size: 100% 2px, 3px 100%; pointer-events: none;
+        }
+
+        body.retro .machine-container { background: rgba(0, 0, 0, 0.9); border: 4px solid #0f0; box-shadow: 0 0 20px #0f0, inset 0 0 20px #0f0; }
+        body.retro #displayScreen { background: #000; color: #0f0 !important; border: 2px dashed #0f0; text-shadow: 0 0 5px #0f0; }
+        body.retro input { background: transparent; border: 2px solid #0f0; color: #0f0; font-family: 'Courier New', monospace; }
+        body.retro button { border-radius: 0; text-transform: uppercase; letter-spacing: 2px; box-shadow: 0 0 5px #0f0; }
         body.retro .unlock-btn { background: #003300; color: #0f0; border: 1px solid #0f0; }
         body.retro .lock-btn { background: #330000; color: #f00; border: 1px solid #f00; }
+
+        /* VISA KONSOLEN I HACKER MODE */
+        body.retro .intercept-console { display: block; } 
 
     </style>
 </head>
 <body>
 
     <canvas id="matrixCanvas"></canvas>
+    <button class="mode-switch" onclick="toggleRetro()">🔄 TOGGLE SECURE TERMINAL</button>
 
-    <button class="mode-switch" onclick="toggleRetro()">🔄 TOGGLE HACKER MODE</button>
-
-    <audio id="bgMusic" loop>
-        <source src="hackermusic.mp3" type="audio/mpeg">
-    </audio>
-    <audio id="sfxSwitch">
-        <source src="powerup.mp3" type="audio/mpeg">
-    </audio>
+    <audio id="bgMusic" loop><source src="hackermusic.mp3" type="audio/mpeg"></audio>
+    <audio id="sfxSwitch"><source src="powerup.mp3" type="audio/mpeg"></audio>
     
     <img id="victoryDance" src="dance.gif" style="display:none; position:fixed; bottom:0; right:0; width:200px; z-index:999;">
+    
+    <img id="missionSuccess" src="mission.gif" style="display:none; position:fixed; bottom:0; left:0; width:250px; z-index:999;">
 
     <div class="machine-container">
         <h1 id="headerTitle">ENIGMA V1.0</h1>
-
         <img id="statusImage" src="locked.png" alt="Status" style="width:150px; margin-bottom:20px;">
 
         <div id="displayScreen">IFMMP!XPSME</div>
         
-        <button id="btnUnlock" class="unlock-btn" onclick="unlockMachine()">🔓 UNLOCK & DECRYPT</button>
+        <button id="btnUnlock" class="unlock-btn" onclick="unlockMachine()">🔓 UNLOCK SCREEN</button>
         
         <hr style="border-color: #888; margin: 20px 0;">
 
@@ -155,46 +100,65 @@
         <input type="text" id="inputText" placeholder="Write plain text here...">
         <br>
         <button id="btnLock" class="lock-btn" onclick="lockMachine()">🔒 ENCRYPT & LOCK</button>
+
+        <div class="intercept-console">
+            <p style="color: #0f0; font-size: 0.8em; font-weight: bold;">⚠️ INTERCEPTED SIGNAL DECRYPTION:</p>
+            <input type="text" id="decryptInput" placeholder="Paste Discord code here...">
+            <br>
+            <button class="unlock-btn" onclick="manualDecrypt()">🕵️ DECODE SIGNAL</button>
+        </div>
     </div>
 
     <script>
-        // --- LOGIK FÖR ENIGMA ---
         let isLocked = true; 
         let isRetro = false;
         
         const music = document.getElementById('bgMusic');
         const sfx = document.getElementById('sfxSwitch');
         const dancer = document.getElementById('victoryDance');
+        const missionGif = document.getElementById('missionSuccess'); // Hämta nya gifen
         
-        if(music) music.volume = 0.2;
+        if(music) music.volume = 0.3;
 
         updateButtonState();
 
         function toggleRetro() {
             isRetro = !isRetro;
             document.body.classList.toggle('retro');
-            
             const title = document.getElementById('headerTitle');
-            
             if(sfx) { sfx.currentTime = 0; sfx.play(); }
 
             if(isRetro) {
                 title.innerText = "ENIGMA TERMINAL V3.0";
-                if(music) music.play().catch(e => console.log("Chrome kräver klick:", e));
-                startMatrix(); // Starta regnet!
+                if(music) music.play().catch(e => console.log("Click required"));
+                if(typeof startMatrix === "function") startMatrix();
             } else {
                 title.innerText = "ENIGMA V1.0";
                 if(music) { music.pause(); music.currentTime = 0; }
                 dancer.style.display = "none";
-                stopMatrix(); // Stoppa regnet!
+                missionGif.style.display = "none"; // Göm båda
+                if(typeof stopMatrix === "function") stopMatrix();
             }
         }
 
+        // Standard upplåsning -> Vanlig Dans
         async function unlockMachine() {
             if (!isLocked) return;
-
             const currentText = document.getElementById('displayScreen').innerText;
-            const response = await fetch(`/decrypt?text=${encodeURIComponent(currentText)}`);
+            await processDecryption(currentText, false); // false = ingen special-gif
+        }
+
+        // Daily Mission upplåsning -> Special Mission GIF
+        async function manualDecrypt() {
+            const code = document.getElementById('decryptInput').value;
+            if(!code) { alert("Paste a code first!"); return; }
+            await processDecryption(code, true); // true = special gif!
+            document.getElementById('decryptInput').value = ""; 
+        }
+
+        // Gemensam logik
+        async function processDecryption(textToDecrypt, isSpecialMission) {
+            const response = await fetch(`/decrypt?text=${encodeURIComponent(textToDecrypt)}`);
             const decryptedText = await response.text();
 
             const screen = document.getElementById('displayScreen');
@@ -206,30 +170,28 @@
             isLocked = false;
             updateButtonState();
 
-            if (isRetro && dancer) {
-                dancer.style.display = "block";
-                setTimeout(() => { dancer.style.display = "none"; }, 5000); 
+            // VÄLJ VILKEN GIF SOM SKA VISAS
+            if (isRetro) {
+                const gifToShow = isSpecialMission ? missionGif : dancer;
+                gifToShow.style.display = "block";
+                setTimeout(() => { gifToShow.style.display = "none"; }, 5000); 
             }
         }
 
         async function lockMachine() {
             const textInput = document.getElementById('inputText').value;
             if (!textInput) { alert("Please write a message!"); return; }
-
             const response = await fetch(`/encrypt?text=${encodeURIComponent(textInput)}`);
             const encryptedText = await response.text();
-
             const screen = document.getElementById('displayScreen');
             screen.innerText = encryptedText;
-
             if(!isRetro) screen.style.color = "#ff4444"; 
-
             document.getElementById('statusImage').src = 'locked.png';
             document.getElementById('inputText').value = "";
             isLocked = true;
             updateButtonState();
-            
             if(dancer) dancer.style.display = "none";
+            if(missionGif) missionGif.style.display = "none";
         }
 
         function updateButtonState() {
@@ -237,62 +199,33 @@
             document.getElementById('btnLock').disabled = isLocked;
         }
 
-        // --- MATRIX RAIN KODEN ---
+        // --- MATRIX CANVAS KOD ---
         const canvas = document.getElementById('matrixCanvas');
-        const ctx = canvas.getContext('2d');
-        let matrixInterval;
-
-        // Gör canvas fullstorlek
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-
-        // Tecken att använda (Katakana + Latin)
-        const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
-        const fontSize = 16;
-        const columns = canvas.width / fontSize;
-        
-        // Håller koll på y-positionen för varje kolumn
-        const drops = [];
-        for (let x = 0; x < columns; x++) drops[x] = 1;
-
-        function drawMatrix() {
-            // Rita svart med lite transparens för att skapa spår-effekt
-            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
-            ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-            ctx.fillStyle = "#0F0"; // Hacker Green
-            ctx.font = fontSize + "px arial";
-
-            for (let i = 0; i < drops.length; i++) {
-                const text = letters.charAt(Math.floor(Math.random() * letters.length));
-                ctx.fillText(text, i * fontSize, drops[i] * fontSize);
-
-                // Slumpa när droppen ska börja om från toppen
-                if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) {
-                    drops[i] = 0;
-                }
-                drops[i]++;
-            }
-        }
-
-        function startMatrix() {
-            if(!matrixInterval) {
-                matrixInterval = setInterval(drawMatrix, 33);
-            }
-        }
-
-        function stopMatrix() {
-            clearInterval(matrixInterval);
-            matrixInterval = null;
-            ctx.clearRect(0, 0, canvas.width, canvas.height); // Rensa skärmen
-        }
-
-        // Fixa om man ändrar storlek på fönstret
-        window.addEventListener('resize', () => {
+        if(canvas) {
+            const ctx = canvas.getContext('2d');
+            let matrixInterval;
             canvas.width = window.innerWidth;
             canvas.height = window.innerHeight;
-        });
-
+            const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ123456789@#$%^&*()*&^%";
+            const fontSize = 16;
+            const columns = canvas.width / fontSize;
+            const drops = [];
+            for (let x = 0; x < columns; x++) drops[x] = 1;
+            function drawMatrix() {
+                ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.fillStyle = "#0F0"; ctx.font = fontSize + "px arial";
+                for (let i = 0; i < drops.length; i++) {
+                    const text = letters.charAt(Math.floor(Math.random() * letters.length));
+                    ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+                    if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+                    drops[i]++;
+                }
+            }
+            window.startMatrix = function() { if(!matrixInterval) matrixInterval = setInterval(drawMatrix, 33); }
+            window.stopMatrix = function() { clearInterval(matrixInterval); matrixInterval = null; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+            window.addEventListener('resize', () => { canvas.width = window.innerWidth; canvas.height = window.innerHeight; });
+        }
     </script>
 </body>
 </html>
