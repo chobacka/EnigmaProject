@@ -5,7 +5,7 @@ on:
     # Körs klockan 08:00 UTC varje dag
     - cron: '0 8 * * *'
   
-  # Gör så vi kan köra den manuellt också för att testa
+  # Manuell körning
   workflow_dispatch:
 
 jobs:
@@ -15,27 +15,27 @@ jobs:
       - name: Generate Mission
         id: mission
         run: |
-          # Lista på hemliga meddelanden
-          MSGS=("ATTACK AT DAWN" "BUY MORE COFFEE" "DEPLOY TO PROD" "WATCH YOUR BACK" "SWEET BURGERS TONIGHT" "MEET AT THE OLD MILL" "THE EAGLE HAS LANDED" "CODE RED ALERT" "MISSION ACCOMPLISHED" "STAY VIGILANT")
-          # Välj ett slumpmässigt
+          MSGS=("ATTACK AT DAWN" "BUY MORE COFFEE" "DEPLOY TO PROD" "WATCH YOUR BACK" "EAT SOME TACOS" "MEET AT THE PARK" "CODE REVIEW TIME" "SECURE THE PERIMETER" "LAUNCH THE ROCKET" "HIDE THE EVIDENCE")
           SECRET=${MSGS[$RANDOM % ${#MSGS[@]}]}
           echo "plain_text=$SECRET" >> $GITHUB_OUTPUT
 
-      - name: Encrypt Mission (Call API)
+      - name: Encrypt Mission
         id: encrypt
         run: |
-          # Anropar API som ligger live på AWS för att kryptera
-          # AWS länk
-          API_URL="http://enigmaapp-env.eba-bzpd3etd.eu-north-1.elasticbeanstalk.com/"
+          # live-URL
+          API_URL="http://enigmaapp-env.eba-bzpd3etd.eu-north-1.elasticbeanstalk.com"
           
-          # Hämta meddelandet
           MSG="${{ steps.mission.outputs.plain_text }}"
           
-          # Curl request för att kryptera
-          # Använder -G --data-urlencode för att hantera mellanslag snyggt
-          ENCRYPTED=$(curl -G --data-urlencode "text=$MSG" "$API_URL/encrypt")
+          # Tyst anrop (-s) men visar errors om det går fel (-S)
+          ENCRYPTED_CODE=$(curl -sS -G --data-urlencode "text=$MSG" "$API_URL/encrypt")
           
-          echo "encrypted_text=$ENCRYPTED" >> $GITHUB_OUTPUT
+          if [ -z "$ENCRYPTED_CODE" ]; then
+            echo "Error: Server returned empty code."
+            exit 1 # Detta får jobbet att rödmarkeras på GitHub
+          fi
+          
+          echo "encrypted_text=$ENCRYPTED_CODE" >> $GITHUB_OUTPUT
 
       - name: Send to Discord
         uses: rjstone/discord-webhook-notify@v1
