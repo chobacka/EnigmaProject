@@ -7,6 +7,9 @@
 
 **The Enigma Project** is a secure encryption terminal hosted on the cloud. It started as a simple monolith application but evolved into a gamified "Cyber" platform with automated missions, real-time decryption challenges, and a robust CI/CD pipeline.
 
+AWS Website:
+http://enigmaapp-env.eba-bzpd3etd.eu-north-1.elasticbeanstalk.com/
+
 ## 🚀 Features
 
 ### V1.0: Enterprise Standard
@@ -84,6 +87,7 @@ Prerequisites: [.NET SDK 10.0](https://dotnet.microsoft.com/download)
     To complete a mission:
 
         Copy the code received in Discord.
+        Example: XBUDI!ZPVS!CBDL
 
         Paste it into the "INTERCEPTED SIGNAL" box at the bottom.
 
